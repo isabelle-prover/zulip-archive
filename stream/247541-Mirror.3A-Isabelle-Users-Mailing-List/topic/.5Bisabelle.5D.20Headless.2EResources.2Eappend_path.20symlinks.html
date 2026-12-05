@@ -1,0 +1,113 @@
+<html>
+<head><meta charset="utf-8"><title>[isabelle] Headless.Resources.append_path symlinks · Mirror: Isabelle Users Mailing List · Zulip Chat Archive</title></head>
+<h2>Stream: <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/index.html">Mirror: Isabelle Users Mailing List</a></h2>
+<h3>Topic: <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Headless.2EResources.2Eappend_path.20symlinks.html">[isabelle] Headless.Resources.append_path symlinks</a></h3>
+
+<hr>
+
+<base href="https://isabelle.zulipchat.com/">
+
+<head><link href="http://isabelle.systems/zulip-archive/style.css" rel="stylesheet"></head>
+
+<a name="638065508"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Headless.Resources.append_path%20symlinks/near/638065508" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Headless.2EResources.2Eappend_path.20symlinks.html#638065508">(Nov 06 2026 at 08:59)</a>:</h4>
+<p><strong>From:</strong> Kevin Kappelmann &lt;<a href="mailto:cl-isabelle-users@lists.cam.ac.uk">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>
+<p>Hi all,</p>
+<p>in Isabelle/Scala, Headless.Resources uses the default append_path, <br>
+which does not resolve symlinks. The same file can thus become two <br>
+nodes, e.g. with a symlink "/tmp/a -&gt; /tmp/b" and a headless session</p>
+<p>session.use_theories(List("/tmp/a/Scratch"))<br>
+   session.use_theories(List("/tmp/b/Scratch"))</p>
+<p>loads and checks Scratch twice as two separate nodes.</p>
+<p>Isabelle/jEdit, in contrast, resolves symlinks in its append_path since <br>
+e212e2001b2a. Could Headless.Resources do the same, e.g. with .canonical <br>
+instead of .expand? Or could the constructor of Headless.Resources be <br>
+made public, so that applications, like PIDE MCP, can override <br>
+append_path themselves?</p>
+<p>Best wishes,</p>
+<p>Kevin</p>
+
+
+
+<a name="640176213"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Headless.Resources.append_path%20symlinks/near/640176213" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Headless.2EResources.2Eappend_path.20symlinks.html#640176213">(Nov 13 2026 at 18:48)</a>:</h4>
+<p><strong>From:</strong> Kevin Kappelmann &lt;<a href="mailto:cl-isabelle-users@lists.cam.ac.uk">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>
+<p>Brief update: this is not relevant for my application anymore as I <br>
+decided to write my own Resources layer for other reasons anyway.</p>
+<p>Best wishes,</p>
+<p>Kevin</p>
+<p>On 06.11.26 09:59, Kevin Kappelmann wrote:</p>
+<blockquote>
+<p>Hi all,</p>
+<p>in Isabelle/Scala, Headless.Resources uses the default append_path, <br>
+which does not resolve symlinks. The same file can thus become two <br>
+nodes, e.g. with a symlink "/tmp/a -&gt; /tmp/b" and a headless session</p>
+<p>session.use_theories(List("/tmp/a/Scratch"))<br>
+   session.use_theories(List("/tmp/b/Scratch"))</p>
+<p>loads and checks Scratch twice as two separate nodes.</p>
+<p>Isabelle/jEdit, in contrast, resolves symlinks in its append_path since <br>
+e212e2001b2a. Could Headless.Resources do the same, e.g. with .canonical <br>
+instead of .expand? Or could the constructor of Headless.Resources be <br>
+made public, so that applications, like PIDE MCP, can override <br>
+append_path themselves?</p>
+<p>Best wishes,</p>
+<p>Kevin</p>
+</blockquote>
+
+
+
+<a name="644398372"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Headless.Resources.append_path%20symlinks/near/644398372" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Headless.2EResources.2Eappend_path.20symlinks.html#644398372">(Nov 28 2026 at 19:35)</a>:</h4>
+<p><strong>From:</strong> Makarius &lt;<a href="mailto:makarius@sketis.net">makarius@sketis.net</a>&gt;</p>
+<p>On 13/11/2026 19:48, Kevin Kappelmann (via cl-isabelle-users Mailing List) wrote:</p>
+<blockquote>
+<p>Brief update: this is not relevant for my application anymore as I decided to <br>
+write my own Resources layer for other reasons anyway.</p>
+</blockquote>
+<p>The canonical question on this mailing list: "What is your application, and <br>
+what are you trying to do?". In other words: Where did the symlinks come from <br>
+in the first place?</p>
+<p>Historically, we did not really support symlinks at all, because neither <br>
+PolyML nor Java provided portable implementations for all platforms.</p>
+<p>In recent years, Isabelle/Scala Path.canonical / File.canonical operations <br>
+were sprinkled over the sources. I don't think it works properly under all <br>
+situations, especially not on Windows (with native links), and especially not <br>
+with non-native Cygwin symlinks.</p>
+<p>I will probably revisit the Resources interpretation of Document.Node.Name <br>
+again, before the next release (approx. Jun/Jul-2027). Then I will throw out <br>
+odd variants that are not really needed anymore.</p>
+<p>That means, I need to understand what <em>is</em> actually needed.</p>
+<p>Makarius</p>
+
+
+
+<a name="644524230"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Headless.Resources.append_path%20symlinks/near/644524230" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Headless.2EResources.2Eappend_path.20symlinks.html#644524230">(Nov 29 2026 at 14:38)</a>:</h4>
+<p><strong>From:</strong> Kevin Kappelmann &lt;<a href="mailto:cl-isabelle-users@lists.cam.ac.uk">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>
+<blockquote>
+<p>Where did the symlinks come from in the first place?</p>
+</blockquote>
+<p>I simply use them sometimes to organise my files.</p>
+<blockquote>
+<p>I will probably revisit the Resources interpretation of <br>
+Document.Node.Name again, before the next release (approx. Jun/ <br>
+Jul-2027). Then I will throw out odd variants that are not really needed <br>
+anymore.</p>
+<p>That means, I need to understand what <em>is</em> actually needed.</p>
+</blockquote>
+<p>With a symlink /a -&gt; /b, I wanted /a/Scratch.thy and /b/Scratch.thy to <br>
+have the same Document.Node.Name in my PIDE frontend [1]. Like <br>
+Isabelle/jEdit, I now do this by overriding Resources.append_path. <br>
+Concretely, I use<br>
+File.symbolic_path((Path.explode(prefix) + source_path).canonical)<br>
+instead of the default<br>
+File.symbolic_path((Path.explode(prefix) + source_path).expand).</p>
+<p>(And as said, Headless.Resources is no longer relevant to my application.)</p>
+<p>Best wishes,</p>
+<p>Kevin</p>
+<p>[1] <a href="https://github.com/kappelmann/isabelle-pide-ai">https://github.com/kappelmann/isabelle-pide-ai</a></p>
+
+
+
+<hr><p>Last updated: Dec 05 2026 at 16:52 UTC</p>
+</html>

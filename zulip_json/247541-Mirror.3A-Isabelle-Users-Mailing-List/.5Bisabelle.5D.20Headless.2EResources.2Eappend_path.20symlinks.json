@@ -1,0 +1,26 @@
+[
+    {
+        "content": "<p><strong>From:</strong> Kevin Kappelmann &lt;<a href=\"mailto:cl-isabelle-users@lists.cam.ac.uk\">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>\n<p>Hi all,</p>\n<p>in Isabelle/Scala, Headless.Resources uses the default append_path, <br>\nwhich does not resolve symlinks. The same file can thus become two <br>\nnodes, e.g. with a symlink \"/tmp/a -&gt; /tmp/b\" and a headless session</p>\n<p>session.use_theories(List(\"/tmp/a/Scratch\"))<br>\n   session.use_theories(List(\"/tmp/b/Scratch\"))</p>\n<p>loads and checks Scratch twice as two separate nodes.</p>\n<p>Isabelle/jEdit, in contrast, resolves symlinks in its append_path since <br>\ne212e2001b2a. Could Headless.Resources do the same, e.g. with .canonical <br>\ninstead of .expand? Or could the constructor of Headless.Resources be <br>\nmade public, so that applications, like PIDE MCP, can override <br>\nappend_path themselves?</p>\n<p>Best wishes,</p>\n<p>Kevin</p>",
+        "id": 638065508,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1793955556
+    },
+    {
+        "content": "<p><strong>From:</strong> Kevin Kappelmann &lt;<a href=\"mailto:cl-isabelle-users@lists.cam.ac.uk\">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>\n<p>Brief update: this is not relevant for my application anymore as I <br>\ndecided to write my own Resources layer for other reasons anyway.</p>\n<p>Best wishes,</p>\n<p>Kevin</p>\n<p>On 06.11.26 09:59, Kevin Kappelmann wrote:</p>\n<blockquote>\n<p>Hi all,</p>\n<p>in Isabelle/Scala, Headless.Resources uses the default append_path, <br>\nwhich does not resolve symlinks. The same file can thus become two <br>\nnodes, e.g. with a symlink \"/tmp/a -&gt; /tmp/b\" and a headless session</p>\n<p>session.use_theories(List(\"/tmp/a/Scratch\"))<br>\n   session.use_theories(List(\"/tmp/b/Scratch\"))</p>\n<p>loads and checks Scratch twice as two separate nodes.</p>\n<p>Isabelle/jEdit, in contrast, resolves symlinks in its append_path since <br>\ne212e2001b2a. Could Headless.Resources do the same, e.g. with .canonical <br>\ninstead of .expand? Or could the constructor of Headless.Resources be <br>\nmade public, so that applications, like PIDE MCP, can override <br>\nappend_path themselves?</p>\n<p>Best wishes,</p>\n<p>Kevin</p>\n</blockquote>",
+        "id": 640176213,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1794595720
+    },
+    {
+        "content": "<p><strong>From:</strong> Makarius &lt;<a href=\"mailto:makarius@sketis.net\">makarius@sketis.net</a>&gt;</p>\n<p>On 13/11/2026 19:48, Kevin Kappelmann (via cl-isabelle-users Mailing List) wrote:</p>\n<blockquote>\n<p>Brief update: this is not relevant for my application anymore as I decided to <br>\nwrite my own Resources layer for other reasons anyway.</p>\n</blockquote>\n<p>The canonical question on this mailing list: \"What is your application, and <br>\nwhat are you trying to do?\". In other words: Where did the symlinks come from <br>\nin the first place?</p>\n<p>Historically, we did not really support symlinks at all, because neither <br>\nPolyML nor Java provided portable implementations for all platforms.</p>\n<p>In recent years, Isabelle/Scala Path.canonical / File.canonical operations <br>\nwere sprinkled over the sources. I don't think it works properly under all <br>\nsituations, especially not on Windows (with native links), and especially not <br>\nwith non-native Cygwin symlinks.</p>\n<p>I will probably revisit the Resources interpretation of Document.Node.Name <br>\nagain, before the next release (approx. Jun/Jul-2027). Then I will throw out <br>\nodd variants that are not really needed anymore.</p>\n<p>That means, I need to understand what <em>is</em> actually needed.</p>\n<p>Makarius</p>",
+        "id": 644398372,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1795894549
+    },
+    {
+        "content": "<p><strong>From:</strong> Kevin Kappelmann &lt;<a href=\"mailto:cl-isabelle-users@lists.cam.ac.uk\">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>\n<blockquote>\n<p>Where did the symlinks come from in the first place?</p>\n</blockquote>\n<p>I simply use them sometimes to organise my files.</p>\n<blockquote>\n<p>I will probably revisit the Resources interpretation of <br>\nDocument.Node.Name again, before the next release (approx. Jun/ <br>\nJul-2027). Then I will throw out odd variants that are not really needed <br>\nanymore.</p>\n<p>That means, I need to understand what <em>is</em> actually needed.</p>\n</blockquote>\n<p>With a symlink /a -&gt; /b, I wanted /a/Scratch.thy and /b/Scratch.thy to <br>\nhave the same Document.Node.Name in my PIDE frontend [1]. Like <br>\nIsabelle/jEdit, I now do this by overriding Resources.append_path. <br>\nConcretely, I use<br>\nFile.symbolic_path((Path.explode(prefix) + source_path).canonical)<br>\ninstead of the default<br>\nFile.symbolic_path((Path.explode(prefix) + source_path).expand).</p>\n<p>(And as said, Headless.Resources is no longer relevant to my application.)</p>\n<p>Best wishes,</p>\n<p>Kevin</p>\n<p>[1] <a href=\"https://github.com/kappelmann/isabelle-pide-ai\">https://github.com/kappelmann/isabelle-pide-ai</a></p>",
+        "id": 644524230,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1795963109
+    }
+]

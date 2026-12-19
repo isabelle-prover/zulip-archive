@@ -1,0 +1,90 @@
+<html>
+<head><meta charset="utf-8"><title>[isabelle] Problem in Code-Generation · Mirror: Isabelle Users Mailing List · Zulip Chat Archive</title></head>
+<h2>Stream: <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/index.html">Mirror: Isabelle Users Mailing List</a></h2>
+<h3>Topic: <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Problem.20in.20Code-Generation.html">[isabelle] Problem in Code-Generation</a></h3>
+
+<hr>
+
+<base href="https://isabelle.zulipchat.com/">
+
+<head><link href="http://isabelle.systems/zulip-archive/style.css" rel="stylesheet"></head>
+
+<a name="651029380"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Problem%20in%20Code-Generation/near/651029380" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Problem.20in.20Code-Generation.html#651029380">(Dec 17 2026 at 09:56)</a>:</h4>
+<p><strong>From:</strong> "Thiemann, René" &lt;<a href="mailto:cl-isabelle-users@lists.cam.ac.uk">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>
+<p>Dear all,</p>
+<p>I recently stumbled over a problem with code-generation with target language support for natural numbers,<br>
+where patterns 0 and Suc n need to be translated.</p>
+<p>Here is a minimal example where for foo and bar I just changed the order of equations.</p>
+<p>Perhaps someone knowledgeable of the code generator can have a look, or is this a known limitation?</p>
+<p>Best,<br>
+René</p>
+<p>theory CodeExportFail<br>
+  imports "HOL-Library.Code_Target_Numeral"<br>
+begin</p>
+<p>fun foo :: "nat ⇒ 'a list ⇒ unit" where<br>
+  "foo n [] = ()"<br>
+| "foo 0 xs = ()”  (* internally: foo 0 (x # xs) = () *)<br>
+| "foo (Suc n) (x # xs) = ()"</p>
+<p>fun bar :: "nat ⇒ 'a list ⇒ unit" where<br>
+  "bar 0 xs = ()"<br>
+| "bar n [] = ()”  (* internally: bar (Suc n) [] = () *)<br>
+| "bar (Suc n) (x # xs) = ()”</p>
+<p>export_code foo in Haskell (* succeeds *)</p>
+<p>export_code bar in Haskell (* fails:<br>
+"Nat.zero_nat_inst.zero_nat" is not a constructor, on left hand side of equation, in theorem:<br>
+bar zero_nat_inst.zero_nat ?xs ≡ () *)</p>
+
+
+
+<a name="651035177"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Problem%20in%20Code-Generation/near/651035177" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Problem.20in.20Code-Generation.html#651035177">(Dec 17 2026 at 10:16)</a>:</h4>
+<p><strong>From:</strong> Florian Haftmann &lt;<a href="mailto:florian.haftmann@cit.tum.de">florian.haftmann@cit.tum.de</a>&gt;</p>
+<p>Hi René,</p>
+<blockquote>
+<p>fun bar :: "nat ⇒ 'a list ⇒ unit" where<br>
+   "bar 0 xs = ()"<br>
+| "bar n [] = ()”  (* internally: bar (Suc n) [] = () *)<br>
+| "bar (Suc n) (x # xs) = ()”<br>
+the problem is that the preprocessor cannot eliminate pattern matching <br>
+on these equations automatically.</p>
+</blockquote>
+<p>You can resolve that manually:</p>
+<p>lemma [code]:<br>
+   ‹bar n xs = (if n = 0 then () else case xs of [] ⇒ () | y # ys ⇒ ())›<br>
+   by (cases n; cases xs) simp_all</p>
+<p>Hope this helps,<br>
+    Florian</p>
+<p><a href="/user_uploads/14278/aYHI8QjlyASFZfKD9Y-g62cv/OpenPGP_signature.asc">OpenPGP_signature.asc</a></p>
+
+
+
+<a name="651038192"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Problem%20in%20Code-Generation/near/651038192" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Problem.20in.20Code-Generation.html#651038192">(Dec 17 2026 at 10:27)</a>:</h4>
+<p><strong>From:</strong> "Thiemann, René" &lt;<a href="mailto:cl-isabelle-users@lists.cam.ac.uk">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>
+<p>Dear Florian,</p>
+<p>thanks for the quick and informative answer.</p>
+<p>Best,<br>
+René</p>
+<blockquote>
+<p>Am 17.12.2026 um 11:16 schrieb Florian Haftmann &lt;<a href="mailto:florian.haftmann@cit.tum.de">florian.haftmann@cit.tum.de</a>&gt;:</p>
+<p>Hi René,</p>
+<blockquote>
+<p>fun bar :: "nat ⇒ 'a list ⇒ unit" where<br>
+  "bar 0 xs = ()"<br>
+| "bar n [] = ()”  (* internally: bar (Suc n) [] = () *)<br>
+| "bar (Suc n) (x # xs) = ()”<br>
+the problem is that the preprocessor cannot eliminate pattern matching on these equations automatically.</p>
+</blockquote>
+<p>You can resolve that manually:</p>
+<p>lemma [code]:<br>
+ ‹bar n xs = (if n = 0 then () else case xs of [] ⇒ () | y # ys ⇒ ())›<br>
+ by (cases n; cases xs) simp_all</p>
+<p>Hope this helps,<br>
+Florian</p>
+</blockquote>
+
+
+
+<hr><p>Last updated: Dec 19 2026 at 13:54 UTC</p>
+</html>

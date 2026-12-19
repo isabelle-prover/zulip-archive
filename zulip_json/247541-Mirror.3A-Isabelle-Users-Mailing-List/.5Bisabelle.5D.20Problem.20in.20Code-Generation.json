@@ -1,0 +1,20 @@
+[
+    {
+        "content": "<p><strong>From:</strong> \"Thiemann, René\" &lt;<a href=\"mailto:cl-isabelle-users@lists.cam.ac.uk\">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>\n<p>Dear all,</p>\n<p>I recently stumbled over a problem with code-generation with target language support for natural numbers,<br>\nwhere patterns 0 and Suc n need to be translated.</p>\n<p>Here is a minimal example where for foo and bar I just changed the order of equations.</p>\n<p>Perhaps someone knowledgeable of the code generator can have a look, or is this a known limitation?</p>\n<p>Best,<br>\nRené</p>\n<p>theory CodeExportFail<br>\n  imports \"HOL-Library.Code_Target_Numeral\"<br>\nbegin</p>\n<p>fun foo :: \"nat ⇒ 'a list ⇒ unit\" where<br>\n  \"foo n [] = ()\"<br>\n| \"foo 0 xs = ()”  (* internally: foo 0 (x # xs) = () *)<br>\n| \"foo (Suc n) (x # xs) = ()\"</p>\n<p>fun bar :: \"nat ⇒ 'a list ⇒ unit\" where<br>\n  \"bar 0 xs = ()\"<br>\n| \"bar n [] = ()”  (* internally: bar (Suc n) [] = () *)<br>\n| \"bar (Suc n) (x # xs) = ()”</p>\n<p>export_code foo in Haskell (* succeeds *)</p>\n<p>export_code bar in Haskell (* fails:<br>\n\"Nat.zero_nat_inst.zero_nat\" is not a constructor, on left hand side of equation, in theorem:<br>\nbar zero_nat_inst.zero_nat ?xs ≡ () *)</p>",
+        "id": 651029380,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1797501379
+    },
+    {
+        "content": "<p><strong>From:</strong> Florian Haftmann &lt;<a href=\"mailto:florian.haftmann@cit.tum.de\">florian.haftmann@cit.tum.de</a>&gt;</p>\n<p>Hi René,</p>\n<blockquote>\n<p>fun bar :: \"nat ⇒ 'a list ⇒ unit\" where<br>\n   \"bar 0 xs = ()\"<br>\n| \"bar n [] = ()”  (* internally: bar (Suc n) [] = () *)<br>\n| \"bar (Suc n) (x # xs) = ()”<br>\nthe problem is that the preprocessor cannot eliminate pattern matching <br>\non these equations automatically.</p>\n</blockquote>\n<p>You can resolve that manually:</p>\n<p>lemma [code]:<br>\n   ‹bar n xs = (if n = 0 then () else case xs of [] ⇒ () | y # ys ⇒ ())›<br>\n   by (cases n; cases xs) simp_all</p>\n<p>Hope this helps,<br>\n    Florian</p>\n<p><a href=\"/user_uploads/14278/aYHI8QjlyASFZfKD9Y-g62cv/OpenPGP_signature.asc\">OpenPGP_signature.asc</a></p>",
+        "id": 651035177,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1797502599
+    },
+    {
+        "content": "<p><strong>From:</strong> \"Thiemann, René\" &lt;<a href=\"mailto:cl-isabelle-users@lists.cam.ac.uk\">cl-isabelle-users@lists.cam.ac.uk</a>&gt;</p>\n<p>Dear Florian,</p>\n<p>thanks for the quick and informative answer.</p>\n<p>Best,<br>\nRené</p>\n<blockquote>\n<p>Am 17.12.2026 um 11:16 schrieb Florian Haftmann &lt;<a href=\"mailto:florian.haftmann@cit.tum.de\">florian.haftmann@cit.tum.de</a>&gt;:</p>\n<p>Hi René,</p>\n<blockquote>\n<p>fun bar :: \"nat ⇒ 'a list ⇒ unit\" where<br>\n  \"bar 0 xs = ()\"<br>\n| \"bar n [] = ()”  (* internally: bar (Suc n) [] = () *)<br>\n| \"bar (Suc n) (x # xs) = ()”<br>\nthe problem is that the preprocessor cannot eliminate pattern matching on these equations automatically.</p>\n</blockquote>\n<p>You can resolve that manually:</p>\n<p>lemma [code]:<br>\n ‹bar n xs = (if n = 0 then () else case xs of [] ⇒ () | y # ys ⇒ ())›<br>\n by (cases n; cases xs) simp_all</p>\n<p>Hope this helps,<br>\nFlorian</p>\n</blockquote>",
+        "id": 651038192,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1797503239
+    }
+]

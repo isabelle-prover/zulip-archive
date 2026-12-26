@@ -1,0 +1,95 @@
+<html>
+<head><meta charset="utf-8"><title>[isabelle] Announcing Graded, a theorem prover designed f... · Mirror: Isabelle Users Mailing List · Zulip Chat Archive</title></head>
+<h2>Stream: <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/index.html">Mirror: Isabelle Users Mailing List</a></h2>
+<h3>Topic: <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Announcing.20Graded.2C.20a.20theorem.20prover.20designed.20f.2E.2E.2E.html">[isabelle] Announcing Graded, a theorem prover designed f...</a></h3>
+
+<hr>
+
+<base href="https://isabelle.zulipchat.com/">
+
+<head><link href="http://isabelle.systems/zulip-archive/style.css" rel="stylesheet"></head>
+
+<a name="653280078"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247541-Mirror%3A%20Isabelle%20Users%20Mailing%20List/topic/%5Bisabelle%5D%20Announcing%20Graded%2C%20a%20theorem%20prover%20designed%20f.../near/653280078" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247541-Mirror.3A-Isabelle-Users-Mailing-List/topic/.5Bisabelle.5D.20Announcing.20Graded.2C.20a.20theorem.20prover.20designed.20f.2E.2E.2E.html#653280078">(Dec 20 2026 at 15:31)</a>:</h4>
+<p><strong>From:</strong> <a href="mailto:dominic.p.mulligan@gmail.com">dominic.p.mulligan@gmail.com</a><br>
+<strong>Subject:</strong> [isabelle] Announcing Graded, a theorem prover designed for AI agents</p>
+<p>Dear all,</p>
+<p>I’m pleased to announce the first public release of Graded, a standalone<br>
+theorem prover for Graded HOL. It began as a personal experiment: what<br>
+would a theorem prover look like if AI agents, rather than humans, were its<br>
+primary users?</p>
+<p>The source is available under the BSD 3-Clause licence:<br>
+<a href="https://github.com/DominicPM/graded-releases">https://github.com/DominicPM/graded-releases</a></p>
+<p>From the beginning, I wanted several agents to be able to work concurrently<br>
+on the same theory library. Agents use an MCP server to try proofs and edit<br>
+theories on private branches. A shared checker checks independent theories<br>
+in parallel and rechecks edits against the current library before they<br>
+land. On my 16-core MacBook Pro I can just about run 16 agents<br>
+concurrently, though eight is more practical given the available RAM. Once<br>
+the caches are warm and the swarm is running smoothly, I see a checked<br>
+change land in the library every 30 seconds to a minute. I’d expect<br>
+machines with more cores and RAM to support larger swarms.</p>
+<p>I built the prover and developed the library using my own model tokens,<br>
+with one exception: I used AWS-provided tokens for an experiment on the<br>
+Feit–Thompson odd-order theorem. I estimate my personal token spend at<br>
+hundreds to low thousands of US dollars, which puts an experiment along<br>
+these lines within reach of academic groups.</p>
+<p>Most of the Odd Order proof work was done with Sonnet, a mid-tier model,<br>
+rather than Opus. That’s one experiment, but it makes me think mid-tier<br>
+models may already be sufficient for all but the hardest formal proof work.<br>
+If model capability continues to improve on something like a Moore’s-law<br>
+curve, I expect even very complex proofs to become remarkably cheap to<br>
+formalise in the near future.</p>
+<p>In Graded HOL, grades can be read in two directions. Bottom up, they give a<br>
+static analysis of the foundational strength of a derivation, in the spirit<br>
+of reverse mathematics. This tells you about the proof you have, not<br>
+whether a weaker proof of the same theorem exists. Top down, a grade<br>
+constrains which principles a proof may use. It makes claims like “the<br>
+following proof is constructive” or “the following proof does not use<br>
+choice” checkable. Graded separately records the axioms the proof actually<br>
+uses.</p>
+<p>Two parts of the system may be of particular interest to Isabelle users:</p>
+<p>- <em>Geyser</em>, Graded’s counterpart to Isar, is its language for writing<br>
+   structured proofs.</p>
+<p>- <em>Proof automation</em> includes a port of Isabelle’s classical reasoner, a<br>
+   simplifier, classical and intuitionistic proof search, decision procedures,<br>
+   and SAT and SMT solvers. Search respects the ambient grade: at a<br>
+   constructive grade it looks for a constructive argument, even if the theory<br>
+   imports classical lemmas. The smt, omega, cp_sat and milp methods check<br>
+   certificates rather than taking solver answers on trust. The CLI can also<br>
+   run SMT-LIB scripts and request certificate checking for supported answers.</p>
+<p>A few other highlights from the release:</p>
+<p>- <em>Mathematics library.</em> The library has tags for 98 entries on<br>
+   Wiedijk’s list of 100 theorems and 591 entries in the 1000+ theorem<br>
+   catalogue. The handbook explains how those counts are calculated. The<br>
+   library also formalises results from OpenAI’s recent mathematics releases,<br>
+   including Seymour’s second-neighbourhood theorem and the generalised<br>
+   star-height bound of three.</p>
+<p>- <em>Machine models and program logics.</em> There are generated Arm v9.4-A<br>
+   and RISC-V theories, as well as a step-indexed, Iris-style separation logic<br>
+   with ghost state, invariants and weakest preconditions for concurrent<br>
+   programs.</p>
+<p>- <em>Code generation.</em> Graded exports checked definitions to OCaml and<br>
+   Rust and records the assumptions behind the export. The naïve Bayes example<br>
+   runs the same predictor in both languages.</p>
+<p>- <em>Editing and publishing.</em> There’s interactive checking in VS Code, and<br>
+   theories can be published as searchable HTML with links back to the source,<br>
+   LaTeX maths, TikZ diagrams and interactive JavaScript animations.<br>
+   Generating the HTML for the full library currently takes around five to six<br>
+   hours.</p>
+<p>The implementation uses a small LCF-style kernel in OCaml. The library<br>
+contains a machine-checked relative consistency proof for the formalised<br>
+calculus and its definitional extensions, under set-theoretic assumptions.<br>
+That theorem does not verify the OCaml implementation. The soundness note<br>
+explains the distinction and how to recheck a theory and its imports from<br>
+source without relying on cached theory images.</p>
+<p>If you’d like to try it, the first-theory walkthrough is here:<br>
+<a href="https://github.com/DominicPM/graded-releases/blob/main/docs/first-theory.md">https://github.com/DominicPM/graded-releases/blob/main/docs/first-theory.md</a></p>
+<p>Contributions and bug reports are welcome.</p>
+<p>Thanks,<br>
+Dominic</p>
+
+
+
+<hr><p>Last updated: Dec 26 2026 at 05:00 UTC</p>
+</html>

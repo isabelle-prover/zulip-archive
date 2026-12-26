@@ -1,0 +1,58 @@
+<html>
+<head><meta charset="utf-8"><title>Sporadic hang in batch builds with threads &gt; 1 · Mirror: Isabelle Development Mailing List · Zulip Chat Archive</title></head>
+<h2>Stream: <a href="http://isabelle.systems/zulip-archive/stream/247542-Mirror.3A-Isabelle-Development-Mailing-List/index.html">Mirror: Isabelle Development Mailing List</a></h2>
+<h3>Topic: <a href="http://isabelle.systems/zulip-archive/stream/247542-Mirror.3A-Isabelle-Development-Mailing-List/topic/Sporadic.20hang.20in.20batch.20builds.20with.20threads.20.3E.201.html">Sporadic hang in batch builds with threads &gt; 1</a></h3>
+
+<hr>
+
+<base href="https://isabelle.zulipchat.com/">
+
+<head><link href="http://isabelle.systems/zulip-archive/style.css" rel="stylesheet"></head>
+
+<a name="653560532"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/247542-Mirror%3A%20Isabelle%20Development%20Mailing%20List/topic/Sporadic%20hang%20in%20batch%20builds%20with%20threads%20%3E%201/near/653560532" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Email Gateway <a href="http://isabelle.systems/zulip-archive/stream/247542-Mirror.3A-Isabelle-Development-Mailing-List/topic/Sporadic.20hang.20in.20batch.20builds.20with.20threads.20.3E.201.html#653560532">(Dec 21 2026 at 15:41)</a>:</h4>
+<p><strong>From:</strong> <a href="mailto:balazs.toth@lmu.de">balazs.toth@lmu.de</a></p>
+<p>Hi,</p>
+<p>while benchmarking some changes on the AFP I noticed that isabelle build<br>
+occasionally hangs at the end of a session. All theories are finished, but<br>
+the ML process just sits there idle until the session timeout kills it. I<br>
+can reproduce it with Isabelle2026 and current isabelle-dev (31b5d41059a1),<br>
+and also with b6df41c53918 and 00afbb342791 in between. I haven't tried<br>
+anything older.</p>
+<p>The easiest way I found to trigger it is to build many copies of a small<br>
+AFP session in parallel, e.g. Card_Number_Partitions:</p>
+<p>AFP=/path/to/afp/thys<br>
+   mkdir cnp<br>
+   for i in $(seq -w 1 40); do<br>
+     mkdir cnp/CNP_$i<br>
+     cp $AFP/Card_Number_Partitions/*.thy cnp/CNP_$i/<br>
+     printf 'session CNP_%s = "HOL-Library" +\n  options [timeout = <br>
+300]\n  theories Card_Number_Partitions\n' $i &gt; cnp/CNP_$i/ROOT<br>
+     echo CNP_$i &gt;&gt; cnp/ROOTS<br>
+   done<br>
+   isabelle build -o threads=2 -j 4 -c -D cnp</p>
+<p>For me about 1 in 20 copies hangs (18 out of 400), so one or two runs are<br>
+usually enough, and the hung copy then fails with a timeout. The single<br>
+session on its own hangs in about 1 of 50 builds. With threads=1 I never<br>
+saw it in 500 builds. This is on Linux x86_64 with the bundled<br>
+polyml-5.9.2-6 (x86_64_32).</p>
+<p>What I found out so far: the ML side never returns from<br>
+Build.build_theories (it is stuck in schedule_theories), so<br>
+build_session_finished is never sent, and on the Scala side the build waits<br>
+in Build_Session.errors_result.</p>
+<p>While it hangs, the ML process uses no CPU at all. The ML statistics in the<br>
+session database stay the same from about 5 seconds into the build until<br>
+the timeout: 15 tasks are ready to run, but none of the 4 worker threads is<br>
+busy, and 2 of them are waiting for work. A normal build briefly shows the<br>
+same 15 ready tasks with 2 workers busy, and finishes a second later. So it<br>
+looks as if the waiting workers are never woken up to run the ready tasks.</p>
+<p>I have the session dbs, thread states and jstack dumps of the hung builds<br>
+if they help.</p>
+<p>Best,<br>
+Balazs</p>
+<p><a href="/user_uploads/14278/8zCwPrwpEM62HSFT7JjaF5lP/OpenPGP_signature.asc">OpenPGP_signature.asc</a></p>
+
+
+
+<hr><p>Last updated: Dec 26 2026 at 05:00 UTC</p>
+</html>

@@ -1,0 +1,32 @@
+[
+    {
+        "content": "<p><strong>From:</strong> Lawrence Paulson via isabelle-dev &lt;<a href=\"mailto:isabelle-dev@proof.cit.tum.de\">isabelle-dev@proof.cit.tum.de</a>&gt;</p>\n<p>I have subjected Simon's proposal (removing HOU from the kernel) to yet more scrutiny, and I am fully convinced that it's the right way forward. I plan to commit my version (incorporating the previous soundness patches, and no longer exporting a reference from thm.ML) over the w/e unless someone objects. </p>\n<p>Larry</p>\n<blockquote>\n<p>On 2 Dec 2026, at 12:08, Lawrence Paulson &lt;<a href=\"mailto:lp15@cam.ac.uk\">lp15@cam.ac.uk</a>&gt; wrote:</p>\n<p>I have finally found the time to take a look at this. I’m very impressed: you are removing not just unification but pattern unification from the kernel, eliminating a lot of the trickiest code. you have found a way to let first order unification do most of the work. <br>\n</p>\n</blockquote>",
+        "id": 646102958,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1796386284
+    },
+    {
+        "content": "<p><strong>From:</strong> Makarius &lt;<a href=\"mailto:makarius@sketis.net\">makarius@sketis.net</a>&gt;</p>\n<p>On 04/12/2026 13:10, Lawrence Paulson wrote:</p>\n<blockquote>\n<p>I have subjected Simon's proposal (removing HOU from the kernel) to yet more scrutiny, and I am fully convinced that it's the right way forward. I plan to commit my version (incorporating the previous soundness patches, and no longer exporting a reference from thm.ML) over the w/e unless someone objects.</p>\n</blockquote>\n<p>I do object, because I did not look it yet, and it touches many of my <br>\nresponsibilities.</p>\n<p>thm.ML is no longer that of many decades ago.</p>\n<p>Makarius</p>",
+        "id": 646103682,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1796386515
+    },
+    {
+        "content": "<p><strong>From:</strong> Lawrence Paulson via isabelle-dev &lt;<a href=\"mailto:isabelle-dev@proof.cit.tum.de\">isabelle-dev@proof.cit.tum.de</a>&gt;</p>\n<p>One thing you might particularly want to look at is the treatment of proof objects in the new inference rules for flex flex disagreement pairs. </p>\n<p>Larry</p>\n<blockquote>\n<p>On 4 Dec 2026, at 12:14, Makarius &lt;<a href=\"mailto:makarius@sketis.net\">makarius@sketis.net</a>&gt; wrote:</p>\n<p>I do object, because I did not look it yet, and it touches many of my responsibilities.</p>\n<p>thm.ML is no longer that of many decades ago.</p>\n</blockquote>",
+        "id": 646109249,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1796387978
+    },
+    {
+        "content": "<p><strong>From:</strong> Makarius &lt;<a href=\"mailto:makarius@sketis.net\">makarius@sketis.net</a>&gt;</p>\n<blockquote>\n<blockquote>\n<p>On 4 Dec 2026, at 12:14, Makarius &lt;<a href=\"mailto:makarius@sketis.net\">makarius@sketis.net</a>&gt; wrote:</p>\n<p>I do object, because I did not look it yet, and it touches many of my responsibilities.</p>\n<p>thm.ML is no longer that of many decades ago.<br>\nOn 04/12/2026 13:39, Lawrence Paulson wrote:<br>\nOne thing you might particularly want to look at is the treatment of proof <br>\nobjects in the new inference rules for flex flex disagreement pairs.</p>\n</blockquote>\n</blockquote>\n<p>Yes. And there are many more things to look at. We should discuss that soon, <br>\nbased on the actual sources.</p>\n<p>If you want to make a variant of the proposal by Simon Wimmer (via Apple): Why <br>\nnot make a test version on a clone of the Isabelle sources somewhere else, and <br>\nthen we can inspect that together?</p>\n<p>Makarius</p>",
+        "id": 646113627,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1796389054
+    },
+    {
+        "content": "<p><strong>From:</strong> Lawrence Paulson via isabelle-dev &lt;<a href=\"mailto:isabelle-dev@proof.cit.tum.de\">isabelle-dev@proof.cit.tum.de</a>&gt;</p>\n<p>I will send the six affected files of Pure this evening, or people can just apply the attached patch file.</p>\n<p>My patch file is modified, as mentioned, to include the previous agreed patches. It also corrects a completeness error in Simon's version: the occurs check is not necessarily fatal in HOU and must go on to full unification. </p>\n<p>I did extensive performance testing too and found no detectable slowdown. There was even a speedup. It could be a fluke of measurement, or maybe the new unification code is faster than pattern unification. </p>\n<p>Larry</p>\n<blockquote>\n<p>On 4 Dec 2026, at 12:56, Makarius &lt;<a href=\"mailto:makarius@sketis.net\">makarius@sketis.net</a>&gt; wrote:</p>\n<p>If you want to make a variant of the proposal by Simon Wimmer (via Apple): Why not make a test version on a clone of the Isabelle sources somewhere else, and then we can inspect that together?</p>\n</blockquote>\n<p><a href=\"/user_uploads/14278/HXrtfwy-TJidzlefB-Y1D0MG/isabelle2026-lfo-combined.patch\">isabelle2026-lfo-combined.patch</a></p>",
+        "id": 646141035,
+        "sender_full_name": "Email Gateway",
+        "timestamp": 1796394889
+    }
+]

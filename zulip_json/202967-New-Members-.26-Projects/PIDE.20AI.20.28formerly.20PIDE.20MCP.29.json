@@ -1,0 +1,26 @@
+[
+    {
+        "content": "<p><strong>Hint</strong>: Try the new command-based protocol by starting <code>pide_mcp</code> or <code>pide_ai</code> with <code>-p 0</code>, which opens a TCP port for command-based interaction. The agent is informed about the location of the accompanying CLI in the MCP instructions (or simply tell it that the CLI is in the PIDE MCP/AI folder if you don't use MCP).</p>\n<p>My impression so far is that agents are more effective using it. The drawback is that everything gets even more opaque: ad-hoc bash and python scripts, mixing sed, grep, PIDE AI calls, JSON parsing, etc. <span aria-label=\"see no evil\" class=\"emoji emoji-1f648\" role=\"img\" title=\"see no evil\">:see_no_evil:</span> </p>\n<p>Besides that, I published another useful update today and hope that's the final big change before the release:</p>\n<div class=\"spoiler-block\"><div class=\"spoiler-header\">\n<p>Updates</p>\n</div><div class=\"spoiler-content\" aria-hidden=\"true\">\n<ul>\n<li>get_session_state can now wait for termination or failure with timeout.</li>\n<li>get_state can be alarmed about failed commands outside its range but inside the same theory</li>\n<li>Theories without a final end are reported as failed.</li>\n<li>For developers: I finally cleanly separated the in-memory &lt;--&gt; disk operations.</li>\n</ul>\n</div></div>",
+        "id": 639914333,
+        "sender_full_name": "Kevin Kappelmann",
+        "timestamp": 1794523089
+    },
+    {
+        "content": "<p><span class=\"user-mention\" data-user-id=\"233154\">@Kevin Kappelmann</span> <br>\nThanks a lot!</p>",
+        "id": 640265567,
+        "sender_full_name": "Yosuke Ito",
+        "timestamp": 1794627951
+    },
+    {
+        "content": "<p>There's now also an official release and <code>Isabelle2026</code> branch.</p>",
+        "id": 640301145,
+        "sender_full_name": "Kevin Kappelmann",
+        "timestamp": 1794650454
+    },
+    {
+        "content": "<p>PIDE AI got updated (<code>main</code> and <code>Isabelle2026</code>) to compute goal states on-demand. I observed reductions in memory usage and checking time  between ~8-30% (depending on session size). <code>get_states</code> queries with <code>goal</code> infos requested get slower (about ~1ms/requested goal state). As agents typically only request goals for a small number of commands, this is negligible in practice and outweighed by mentioned savings.<br>\nWith that change, I also disabled \"auto-tools\" (e.g. <code>quickcheck</code>, <code>solve_direct</code>) on default as they would otherwise run alongside on-demand state queries and consume significant resources with, typically, little help. The old behaviour can be restored by setting option <code>show_states=true</code> and \"auto-tools\" can be enabled by setting their respective option.</p>\n<p>If you experience regressions (or you are happy with the changes <span aria-label=\"slight smile\" class=\"emoji emoji-1f642\" role=\"img\" title=\"slight smile\">:slight_smile:</span>), let me know.</p>",
+        "id": 652081417,
+        "sender_full_name": "Kevin Kappelmann",
+        "timestamp": 1797669168
+    }
+]

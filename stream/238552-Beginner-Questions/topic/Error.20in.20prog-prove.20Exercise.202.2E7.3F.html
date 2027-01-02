@@ -1,0 +1,84 @@
+<html>
+<head><meta charset="utf-8"><title>Error in prog-prove Exercise 2.7? · Beginner Questions · Zulip Chat Archive</title></head>
+<h2>Stream: <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/index.html">Beginner Questions</a></h2>
+<h3>Topic: <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html">Error in prog-prove Exercise 2.7?</a></h3>
+
+<hr>
+
+<base href="https://isabelle.zulipchat.com/">
+
+<head><link href="http://isabelle.systems/zulip-archive/style.css" rel="stylesheet"></head>
+
+<a name="655882674"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/655882674" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> John Duncan <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#655882674">(Dec 28 2026 at 20:21)</a>:</h4>
+<p>I went to prove pre_order (mirror t ) = rev (post_order t ) and I think that is impossible? If </p>
+<div class="codehilite" data-code-language="Isabelle"><pre><span></span><code><span class="k">definition</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="kp">where</span><span class="w"> </span><span class="s">"a = Node (Node Tip (2::nat) Tip) 3 (Node Tip 4 Tip)"</span>
+<span class="kt">value</span><span class="w"> </span><span class="s">"mirror a"</span><span class="w"> </span><span class="c">(* "Node (Node Tip 4 Tip) 3 (Node Tip 2 Tip)" *)</span>
+<span class="kt">value</span><span class="w"> </span><span class="s">"pre_order a"</span><span class="w"> </span><span class="c">(* "[2, 3, 4]" *)</span>
+<span class="kt">value</span><span class="w"> </span><span class="s">"post_order a"</span><span class="w"> </span><span class="c">(* "[4, 3, 2]" *)</span>
+<span class="kt">value</span><span class="w"> </span><span class="s">"pre_order (mirror a)"</span><span class="w"> </span><span class="c">(* "[4, 3, 2]" *)</span>
+<span class="kt">value</span><span class="w"> </span><span class="s">"rev (post_order a)"</span><span class="w"> </span><span class="c">(* "[2, 3, 4]" *)</span>
+</code></pre></div>
+<p>then the last two values contradict the statement, right?</p>
+
+
+
+<a name="656064876"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656064876" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Kevin Kappelmann <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656064876">(Dec 29 2026 at 08:24)</a>:</h4>
+<p><span class="user-mention silent" data-user-id="1260556">John Duncan</span> <a href="#narrow/channel/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F/near/655882674">said</a>:</p>
+<blockquote>
+<p>then the last two values contradict the statement, right?</p>
+</blockquote>
+<p>indeed. maybe you can (dis)prove <code>pre_order (mirror t ) = post_order t</code>?</p>
+
+
+
+<a name="656388158"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656388158" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Ant S. <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656388158">(Dec 29 2026 at 20:07)</a>:</h4>
+<p>Are you sure <code>pre_order a</code> is <code>[2, 3, 4]</code>?</p>
+
+
+
+<a name="656388966"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656388966" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Ant S. <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656388966">(Dec 29 2026 at 20:09)</a>:</h4>
+<div class="spoiler-block"><div class="spoiler-header">
+<p>clarifying some definitions, gives away the mistake??, no code here though</p>
+</div><div class="spoiler-content" aria-hidden="true">
+<p>A pre-order traversal first checks the node, then the left subtree, then the right one. This looks like an inorder traversal to me</p>
+</div></div>
+
+
+
+<a name="656390243"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656390243" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Ant S. <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656390243">(Dec 29 2026 at 20:12)</a>:</h4>
+<p>General proof advice: does the proof go through on pen-and-paper?</p>
+
+
+
+<a name="656431656"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656431656" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> John Duncan <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656431656">(Dec 29 2026 at 21:47)</a>:</h4>
+<p>That's what I'm wondering. It wasn't well defined in the exercise and so I can't tell. It's been 26 years since school, what's the definition of pre-order and post-order tree walking? Thanks for making me look it up!</p>
+
+
+
+<a name="656432896"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656432896" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Ant S. <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656432896">(Dec 29 2026 at 21:49)</a>:</h4>
+<p>I guess the assumption is that the function name reflects the kind of tree traversal you want to do</p>
+
+
+
+<a name="656433032"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656433032" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Ant S. <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656433032">(Dec 29 2026 at 21:49)</a>:</h4>
+<p>which, I must admit, is kind of annoying</p>
+
+
+
+<a name="656434734"></a>
+<h4><a href="https://isabelle.zulipchat.com/#narrow/stream/238552-Beginner%20Questions/topic/Error%20in%20prog-prove%20Exercise%202.7%3F/near/656434734" class="zl"><img src="http://isabelle.systems/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Ant S. <a href="http://isabelle.systems/zulip-archive/stream/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F.html#656434734">(Dec 29 2026 at 21:53)</a>:</h4>
+<p>If it's any use now, I quite like the tree traversals page on Wikipedia, it seems quite accurate. A more comprehensive resource on anything to do with algorithms (although I do understand if you think that books ought to be more self-contained) is Cormen, Leiserson, Rivest and Stein's <em>Introduction to Algorithms</em> -- a quick search got me a relatively concise definition of tree traversals. </p>
+<p>(also let me know if this is too blunt)</p>
+
+
+
+<hr><p>Last updated: Jan 02 2027 at 15:10 UTC</p>
+</html>

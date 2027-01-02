@@ -1,0 +1,56 @@
+[
+    {
+        "content": "<p>I went to prove pre_order (mirror t ) = rev (post_order t ) and I think that is impossible? If </p>\n<div class=\"codehilite\" data-code-language=\"Isabelle\"><pre><span></span><code><span class=\"k\">definition</span><span class=\"w\"> </span><span class=\"n\">a</span><span class=\"w\"> </span><span class=\"kp\">where</span><span class=\"w\"> </span><span class=\"s\">\"a = Node (Node Tip (2::nat) Tip) 3 (Node Tip 4 Tip)\"</span>\n<span class=\"kt\">value</span><span class=\"w\"> </span><span class=\"s\">\"mirror a\"</span><span class=\"w\"> </span><span class=\"c\">(* \"Node (Node Tip 4 Tip) 3 (Node Tip 2 Tip)\" *)</span>\n<span class=\"kt\">value</span><span class=\"w\"> </span><span class=\"s\">\"pre_order a\"</span><span class=\"w\"> </span><span class=\"c\">(* \"[2, 3, 4]\" *)</span>\n<span class=\"kt\">value</span><span class=\"w\"> </span><span class=\"s\">\"post_order a\"</span><span class=\"w\"> </span><span class=\"c\">(* \"[4, 3, 2]\" *)</span>\n<span class=\"kt\">value</span><span class=\"w\"> </span><span class=\"s\">\"pre_order (mirror a)\"</span><span class=\"w\"> </span><span class=\"c\">(* \"[4, 3, 2]\" *)</span>\n<span class=\"kt\">value</span><span class=\"w\"> </span><span class=\"s\">\"rev (post_order a)\"</span><span class=\"w\"> </span><span class=\"c\">(* \"[2, 3, 4]\" *)</span>\n</code></pre></div>\n<p>then the last two values contradict the statement, right?</p>",
+        "id": 655882674,
+        "sender_full_name": "John Duncan",
+        "timestamp": 1798489300
+    },
+    {
+        "content": "<p><span class=\"user-mention silent\" data-user-id=\"1260556\">John Duncan</span> <a href=\"#narrow/channel/238552-Beginner-Questions/topic/Error.20in.20prog-prove.20Exercise.202.2E7.3F/near/655882674\">said</a>:</p>\n<blockquote>\n<p>then the last two values contradict the statement, right?</p>\n</blockquote>\n<p>indeed. maybe you can (dis)prove <code>pre_order (mirror t ) = post_order t</code>?</p>",
+        "id": 656064876,
+        "sender_full_name": "Kevin Kappelmann",
+        "timestamp": 1798532680
+    },
+    {
+        "content": "<p>Are you sure <code>pre_order a</code> is <code>[2, 3, 4]</code>?</p>",
+        "id": 656388158,
+        "sender_full_name": "Ant S.",
+        "timestamp": 1798574868
+    },
+    {
+        "content": "<div class=\"spoiler-block\"><div class=\"spoiler-header\">\n<p>clarifying some definitions, gives away the mistake??, no code here though</p>\n</div><div class=\"spoiler-content\" aria-hidden=\"true\">\n<p>A pre-order traversal first checks the node, then the left subtree, then the right one. This looks like an inorder traversal to me</p>\n</div></div>",
+        "id": 656388966,
+        "sender_full_name": "Ant S.",
+        "timestamp": 1798574985
+    },
+    {
+        "content": "<p>General proof advice: does the proof go through on pen-and-paper?</p>",
+        "id": 656390243,
+        "sender_full_name": "Ant S.",
+        "timestamp": 1798575158
+    },
+    {
+        "content": "<p>That's what I'm wondering. It wasn't well defined in the exercise and so I can't tell. It's been 26 years since school, what's the definition of pre-order and post-order tree walking? Thanks for making me look it up!</p>",
+        "id": 656431656,
+        "sender_full_name": "John Duncan",
+        "timestamp": 1798580840
+    },
+    {
+        "content": "<p>I guess the assumption is that the function name reflects the kind of tree traversal you want to do</p>",
+        "id": 656432896,
+        "sender_full_name": "Ant S.",
+        "timestamp": 1798580956
+    },
+    {
+        "content": "<p>which, I must admit, is kind of annoying</p>",
+        "id": 656433032,
+        "sender_full_name": "Ant S.",
+        "timestamp": 1798580969
+    },
+    {
+        "content": "<p>If it's any use now, I quite like the tree traversals page on Wikipedia, it seems quite accurate. A more comprehensive resource on anything to do with algorithms (although I do understand if you think that books ought to be more self-contained) is Cormen, Leiserson, Rivest and Stein's <em>Introduction to Algorithms</em> -- a quick search got me a relatively concise definition of tree traversals. </p>\n<p>(also let me know if this is too blunt)</p>",
+        "id": 656434734,
+        "sender_full_name": "Ant S.",
+        "timestamp": 1798581191
+    }
+]
